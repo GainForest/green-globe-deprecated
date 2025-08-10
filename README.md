@@ -1,3 +1,5 @@
+This repository has been deprecated. A new version of the green globe is available [here](https://github.com/GainForest/green_globe).
+
 # Welcome to the Green Globe! 
 
 The Green Globe is GainForest's central hub for visualizing and understanding environmental data from around the world. The goal of our platform is to help researchers, funders, and citizens make informed decisions about our planet's future.
