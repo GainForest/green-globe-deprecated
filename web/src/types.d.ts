@@ -1,9 +1,6 @@
 import { LegendName } from './components/Map/legends/legendMap'
 
 interface State {
-  satelliteHistory: {
-    enabled: boolean
-  }
   shop: {
     basket: number
   }

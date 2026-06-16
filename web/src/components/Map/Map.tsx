@@ -37,7 +37,6 @@ import { LandCoverLegend } from './components/LandCoverLegend'
 // import { LayerPickerOverlay } from './components/LayerPickerOverlay'
 import { Legend as LayerLegend } from './components/Legend'
 import { SearchOverlay } from './components/SearchOverlay'
-import { TimeSlider } from './components/TimeSlider'
 import UrlUpdater from './components/UrlUpdater'
 import { fetchTreeShapefile } from './mapfetch'
 import {
@@ -547,7 +546,6 @@ export const Map = ({ overlay, projectId, mediaSize, shapefile, showUI = true })
           )}
           {landCover && <LandCoverLegend mediaSize={mediaSize} />}
           <LayerPicker map={map} />
-          <TimeSlider map={map} mediaSize={mediaSize} />
           <LayerLegend />
         </>
       )}
