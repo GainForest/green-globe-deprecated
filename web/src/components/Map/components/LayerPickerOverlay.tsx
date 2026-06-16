@@ -1,18 +1,14 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 import { useState, useRef } from 'react'
 
-import { useDispatch } from 'react-redux'
 import styled from 'styled-components'
 import { useThemeUI } from 'theme-ui'
 
 import { breakpoints } from 'src/constants'
-import { countryCodes } from 'src/constants'
-import { setDisplaySatelliteHistory } from 'src/reducers/satelliteHistoryReducer'
 
 import {
   toggleLandCoverLayer,
   toggleOrthomosaic,
-  togglePotentialTreeCoverLayer,
   toggleTreeCoverLayer,
 } from '../maputils'
 import { toggleMeasuredTreesLayer } from '../sourcesAndLayers/measuredTrees'
@@ -20,7 +16,6 @@ import { toggleMeasuredTreesLayer } from '../sourcesAndLayers/measuredTrees'
 export const LayerPickerOverlay = ({
   map,
   activeProjectPolygon,
-  activeProjectData,
   activeProjectMosaic,
   landCover,
   setLandCover,
@@ -29,7 +24,6 @@ export const LayerPickerOverlay = ({
 }) => {
   const { theme } = useThemeUI()
   const [expandLayers, setExpandLayers] = useState(false)
-  const [satellite, setSatellite] = useState(false)
   const [orthomosaic, setOrthoMosaic] = useState(false)
   const [treeCover, setTreeCover] = useState(false)
 
@@ -74,12 +68,6 @@ export const LayerPickerOverlay = ({
             zIndex: 2,
           }}
         >
-          <SatelliteLayerBox
-            map={map}
-            satellite={satellite}
-            setSatellite={setSatellite}
-            activeProjectData={activeProjectData}
-          />
           <OrthomosaicToggle
             map={map}
             activeProjectMosaic={activeProjectMosaic}
@@ -275,54 +263,6 @@ const LandCoverBox = ({
       </p>
     </div>
   )
-}
-
-const SatelliteLayerBox = ({
-  map,
-  satellite,
-  setSatellite,
-  activeProjectData,
-}) => {
-  const dispatch = useDispatch()
-
-  return !activeProjectData?.project?.country ||
-    countryCodes.includes(activeProjectData?.project?.country) ? (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        margin: '0px 8px',
-        textAlign: 'center',
-      }}
-    >
-      <LayerPickerButton
-        objectFit="fill"
-        src="/satellite.png"
-        alt="toggle satellite layer"
-        onClick={() => {
-          if (!satellite) {
-            map.setStyle(`mapbox://styles/mapbox/dark-v11`)
-            togglePotentialTreeCoverLayer(map, 'visible')
-            setSatellite(true)
-            dispatch(setDisplaySatelliteHistory(true))
-          } else {
-            map.setStyle(`mapbox://styles/mapbox/dark-v11`)
-            togglePotentialTreeCoverLayer(map, 'visible')
-            setSatellite(false)
-            dispatch(setDisplaySatelliteHistory(false))
-          }
-        }}
-      />
-      <p
-        style={{
-          fontSize: '10px',
-          width: '48px',
-        }}
-      >
-        satellite history {satellite ? 'on' : 'off'}
-      </p>
-    </div>
-  ) : null
 }
 
 const LayerPickerButton = styled.img`

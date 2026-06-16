@@ -10,7 +10,6 @@ import {
   getTreePhotos,
 } from './maptreeutils'
 import { addHiveSourceAndLayers } from './sourcesAndLayers/beehive'
-import { addHistoricalSatelliteSourceAndLayers } from './sourcesAndLayers/historicalSatellite'
 import {
   addMeasuredTreesSourceAndLayer,
   toggleMeasuredTreesLayer,
@@ -22,7 +21,6 @@ import {
 } from './sourcesAndLayers/projectSites'
 
 export const addAllSourcesAndLayers = (map: mapboxgl.Map) => {
-  addHistoricalSatelliteSourceAndLayers(map)
   // addLandCoverSourceAndLayer(map)
   // addTreeCoverSourceAndLayer(map)
   addAllSitesSourceAndLayer(map)

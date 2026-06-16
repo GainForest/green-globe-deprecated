@@ -15,7 +15,6 @@ import {
 } from '../../sourcesAndLayers/cogSourceAndLayers'
 
 import { LayerItem } from './LayerItem'
-import { LayerItemHistoricalSatellite } from './LayerItemHistoricalSatellite'
 
 const LayerPicker = ({ map }) => {
   const dispatch = useDispatch()
@@ -160,19 +159,6 @@ const LayerPicker = ({ map }) => {
           }}
         />
         <LayerListContainer>
-          <div style={{ marginBottom: '12px' }}>
-            <div
-              key={'monthly-satellite-cateogry'}
-              style={{
-                fontSize: '14px',
-                textTransform: 'capitalize',
-                fontWeight: 'bolder',
-              }}
-            >
-              Monthly Satellite Layer
-            </div>
-            {<LayerItemHistoricalSatellite />}
-          </div>
           {Object.entries(groupedData).map(([category]) => (
             <div style={{ marginBottom: '12px' }} key={`${category}-category`}>
               <div
